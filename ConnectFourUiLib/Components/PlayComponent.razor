@@ -1,0 +1,60 @@
+﻿@inject NavigationManager navManager
+@using Microsoft.AspNetCore.WebUtilities
+@using ConnectFourLogic
+@using ConnectFourLogic.Helpers
+@using ConnectFourLogic.Strategies
+@using ConnectFourUiLib.ViewModels
+
+<h3 id="play">Play</h3>
+
+@if (_game == null)
+{
+    <span>Loading...</span>
+}
+else
+{
+    <GameBoardView Game="_game" OnRestartGame="RestartGame"></GameBoardView>
+}
+
+@code {
+    private IGame _game;
+    private Player _playerOne;
+    private Player _playerTwo;
+
+    protected override void OnInitialized()
+    {
+        _playerOne = CreateMainPlayerFromUri();
+        _playerTwo = CreateComputerPlayer(_playerOne.Color);
+
+        _game = new Game(_playerOne, _playerTwo, GameStrategyLevel.Easy);
+    }
+
+    private Player CreateMainPlayerFromUri()
+    {
+        var uri = navManager.ToAbsoluteUri(navManager.Uri);
+        var parsedQuery = QueryHelpers.ParseQuery(uri.Query);
+
+        string name = parsedQuery.TryGetValue("name", out var n) ? n.ToString() : "Player 1";
+        string color = parsedQuery.TryGetValue("color", out var c) ? c.ToString() : "#1DAC46";
+
+        return new Player(name, color);
+    }
+
+    private Player CreateComputerPlayer(string mainPlayerColor)
+    {
+        string color = ColorHelper.GetRandomColor();
+
+        while (color == mainPlayerColor)
+        {
+            color = ColorHelper.GetRandomColor();
+        }
+
+        return new Player("Computer", color);
+    }
+
+    private void RestartGame()
+    {
+        _game = new Game(_playerOne, _playerTwo, GameStrategyLevel.Easy);
+        StateHasChanged(); // force UI refresh
+    }
+}

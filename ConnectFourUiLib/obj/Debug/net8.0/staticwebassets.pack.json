@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\DELL\\Desktop\\ConnectFour\\ConnectFourUiLib\\wwwroot\\background.png",
+      "PackagePath": "staticwebassets\\background.png"
+    },
+    {
+      "Id": "C:\\Users\\DELL\\Desktop\\ConnectFour\\ConnectFourUiLib\\wwwroot\\exampleJsInterop.js",
+      "PackagePath": "staticwebassets\\exampleJsInterop.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.ConnectFourUiLib.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.ConnectFourUiLib.props",
+      "PackagePath": "build\\ConnectFourUiLib.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.ConnectFourUiLib.props",
+      "PackagePath": "buildMultiTargeting\\ConnectFourUiLib.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.ConnectFourUiLib.props",
+      "PackagePath": "buildTransitive\\ConnectFourUiLib.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

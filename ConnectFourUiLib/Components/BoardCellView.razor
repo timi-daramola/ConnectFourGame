@@ -1,0 +1,46 @@
+﻿<td class="board-cell @(IsHighlighted ? "highlight" : "")"
+    @onclick="OnClickCallback"
+    @onmouseover="OnMouseOverCallback">
+    <div>
+        @if (!string.IsNullOrEmpty(Color))
+        {
+            <div class="circle" style="background: @Color"></div>
+        }
+    </div>
+</td>
+
+<style>
+.board-cell div {
+    margin: 0;
+    cursor: pointer;
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+}
+
+.circle {
+    height: 25px;
+    width: 25px;
+    border-radius: 50%;
+    margin-left: 25%;
+    margin-top: 25%;
+}
+
+td.highlight {
+    background: #efefef;
+}
+</style>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Color { get; set; } = "#000000"; // Default safe color
+
+    [Parameter, EditorRequired]
+    public EventCallback<MouseEventArgs> OnClickCallback { get; set; }
+
+    [Parameter, EditorRequired]
+    public EventCallback<MouseEventArgs> OnMouseOverCallback { get; set; }
+
+    [Parameter]
+    public bool IsHighlighted { get; set; } = false;
+}

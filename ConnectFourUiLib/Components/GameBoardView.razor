@@ -1,0 +1,84 @@
+﻿@using ConnectFourLogic
+@using Microsoft.AspNetCore.Components.Web
+
+<div class="container">
+    <div class="row">
+        Current Player: <strong>@Game.GetCurrentPlayer().Name</strong>
+        <button class="btn btn-warning ms-3" @onclick="HandleRestartGame">Restart Game</button>
+    </div>
+
+    @if (Game.IsOver())
+    {
+        <div class="row mt-2">
+            @if (Game.GetWinner() == null)
+            {
+                <h2>Game is draw</h2>
+            }
+            else
+            {
+                <h2>Winner is @Game.GetWinner()?.Name</h2>
+            }
+        </div>
+    }
+
+    <div class="row mt-3">
+        <div class="game-board-container">
+            <table class="table table-bordered" id="my-table" @onmouseout="() => highlightedColumn = -1">
+                <tbody>
+                    @foreach (int row in Game.GetBoard().RowIndices())
+                    {
+                        <tr>
+                            @foreach (int column in Game.GetBoard().ColumnIndices())
+                            {
+                                var currentColumn = column;
+                                var discColor = Game.GetBoard().GetDiscColorAtCell(currentColumn, row) ?? string.Empty;
+                                var clickCallback = EventCallback.Factory.Create<MouseEventArgs>(this, () => HandleClick(currentColumn));
+                                var hoverCallback = EventCallback.Factory.Create<MouseEventArgs>(this, () => HandleMouseOver(currentColumn));
+                                var isHighlighted = highlightedColumn == currentColumn;
+
+                                <BoardCellView 
+                                    Color="@discColor"
+                                    OnClickCallback="@clickCallback"
+                                    OnMouseOverCallback="@hoverCallback"
+                                    IsHighlighted="@isHighlighted" />
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .game-board-container { width: 700px; }
+</style>
+
+@code {
+    [Parameter, EditorRequired]
+    public IGame Game { get; set; }
+
+    [Parameter]
+    public EventCallback OnRestartGame { get; set; }
+
+    private int highlightedColumn = -1;
+
+    private void HandleClick(int column)
+    {
+        Game.DropDisc(column);
+        StateHasChanged(); // Immediate UI refresh after a click
+    }
+
+    private void HandleMouseOver(int column)
+    {
+        highlightedColumn = column;
+    }
+
+    private async Task HandleRestartGame()
+    {
+        if (OnRestartGame.HasDelegate)
+        {
+            await OnRestartGame.InvokeAsync(null);
+        }
+    }
+}

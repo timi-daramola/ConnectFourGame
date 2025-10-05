@@ -1,0 +1,11 @@
+C:\Users\DELL\Desktop\ConnectFour\ConnectFourLogic\bin\Debug\net8.0\ConnectFourLogic.deps.json
+C:\Users\DELL\Desktop\ConnectFour\ConnectFourLogic\bin\Debug\net8.0\ConnectFourLogic.dll
+C:\Users\DELL\Desktop\ConnectFour\ConnectFourLogic\bin\Debug\net8.0\ConnectFourLogic.pdb
+C:\Users\DELL\Desktop\ConnectFour\ConnectFourLogic\obj\Debug\net8.0\ConnectFourLogic.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\DELL\Desktop\ConnectFour\ConnectFourLogic\obj\Debug\net8.0\ConnectFourLogic.AssemblyInfoInputs.cache
+C:\Users\DELL\Desktop\ConnectFour\ConnectFourLogic\obj\Debug\net8.0\ConnectFourLogic.AssemblyInfo.cs
+C:\Users\DELL\Desktop\ConnectFour\ConnectFourLogic\obj\Debug\net8.0\ConnectFourLogic.csproj.CoreCompileInputs.cache
+C:\Users\DELL\Desktop\ConnectFour\ConnectFourLogic\obj\Debug\net8.0\ConnectFourLogic.dll
+C:\Users\DELL\Desktop\ConnectFour\ConnectFourLogic\obj\Debug\net8.0\refint\ConnectFourLogic.dll
+C:\Users\DELL\Desktop\ConnectFour\ConnectFourLogic\obj\Debug\net8.0\ConnectFourLogic.pdb
+C:\Users\DELL\Desktop\ConnectFour\ConnectFourLogic\obj\Debug\net8.0\ref\ConnectFourLogic.dll
